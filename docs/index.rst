@@ -35,6 +35,8 @@ naming. MediaFile supports:
   wrapper ``date``,
 - detailed metadata like ``language`` or ``media``,
 - ``lyrics``, ``copyright``, ``url``
+- ``itunes_advisory``, the integer content advisory stored in the MP4 ``rtng``
+  tag (0 for no advisory, 1 or the older 4 for explicit, and 2 for clean),
 - calculated metadata like ``bpm`` (beats per minute) and ``r128_track_gain``
   (ReplayGain),
 - embedded images (e.g. album art),

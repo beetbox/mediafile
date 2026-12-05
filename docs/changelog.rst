@@ -4,6 +4,7 @@ Changelog
 Upcoming
 --------
 
+- Added ``itunes_advisory`` to read and write the MP4 ``rtng`` content advisory.
 - Fixed parsing of compact ``YYYYMMDD`` date strings (no separators) being
   misread as a year value.
 

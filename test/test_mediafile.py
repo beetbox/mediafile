@@ -823,6 +823,24 @@ class MP4Test(
         "channels": 2,
     }
 
+    def test_itunes_advisory(self):
+        mediafile = self._mediafile_fixture("empty")
+        self.assertIsNone(mediafile.itunes_advisory)
+
+        for value in (0, 1, 2, 4):
+            with self.subTest(value=value):
+                mediafile.itunes_advisory = value
+                mediafile.save()
+                mediafile = MediaFile(mediafile.filename)
+                self.assertEqual(mediafile.mgfile["rtng"], [value])
+                self.assertEqual(mediafile.itunes_advisory, value)
+
+        del mediafile.itunes_advisory
+        mediafile.save()
+        mediafile = MediaFile(mediafile.filename)
+        self.assertNotIn("rtng", mediafile.mgfile)
+        self.assertIsNone(mediafile.itunes_advisory)
+
     def test_add_tiff_image_fails(self):
         mediafile = self._mediafile_fixture("empty")
         with self.assertRaises(ValueError):
@@ -1146,6 +1164,7 @@ class MediaFieldTest(unittest.TestCase):
                 "subtitle",
                 "remixers",
                 "synced_lyrics",
+                "itunes_advisory",
             )
         )
         self.assertCountEqual(MediaFile.fields(), fields)

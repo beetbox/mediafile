@@ -508,6 +508,7 @@ class MediaFile:
         MP3SYLTStorageStyle(),
         out_type=list,
     )
+    itunes_advisory = MediaField(MP4StorageStyle("rtng", as_type=int), out_type=int)
     comments = MediaField(
         MP3DescStorageStyle(key="COMM"),
         MP4StorageStyle("\xa9cmt"),

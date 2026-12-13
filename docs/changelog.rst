@@ -4,6 +4,11 @@ Changelog
 Upcoming
 --------
 
+...
+
+v0.18.0
+--------
+
 - Added a ``mood`` field for reading and writing mood tags across formats,
   including the ID3 ``TMOO`` frame.
 - Fixed parsing of compact ``YYYYMMDD`` date strings (no separators) being

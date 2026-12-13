@@ -452,6 +452,12 @@ class MediaFile:
         StorageStyle("GROUPING"),
         ASFStorageStyle("WM/ContentGroupDescription"),
     )
+    mood = MediaField(
+        MP3StorageStyle("TMOO"),
+        MP4StorageStyle("----:com.apple.iTunes:MOOD"),
+        StorageStyle("MOOD"),
+        ASFStorageStyle("WM/Mood"),
+    )
     subtitle = MediaField(
         MP3StorageStyle("TIT3"),
         StorageStyle("SUBTITLE"),

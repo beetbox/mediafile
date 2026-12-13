@@ -410,6 +410,7 @@ class ReadWriteTestBase(ArtTestMixin, ListFieldTestMixin, _common.TempDirMixin):
         "albumstatus",
         "media",
         "albumdisambig",
+        "mood",
         "artist_credit",
         "albumartist_credit",
         "original_year",
@@ -805,6 +806,15 @@ class MP3Test(
     def test_encoder_settings(self):
         mediafile = self._mediafile_fixture("cbr")
         self.assertEqual(mediafile.encoder_settings, "-b 80")
+
+    def test_mood(self):
+        mediafile = self._mediafile_fixture("empty")
+        mediafile.mood = "the mood"
+        mediafile.save()
+
+        mediafile = MediaFile(mediafile.filename)
+        self.assertEqual(mediafile.mood, "the mood")
+        self.assertEqual(mediafile.mgfile["TMOO"].text, ["the mood"])
 
 
 class MP4Test(

@@ -4,7 +4,8 @@ Changelog
 Upcoming
 --------
 
-...
+- Fixed a ``TypeError`` when setting ``r128_track_gain`` or ``r128_album_gain``
+  to ``None``; they are now cleared to zero like other numeric fields.
 
 v0.18.0
 --------

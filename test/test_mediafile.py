@@ -567,6 +567,13 @@ class ReadWriteTestBase(ArtTestMixin, ListFieldTestMixin, _common.TempDirMixin):
         self.assertEqual(mediafile.original_day, 30)
         self.assertEqual(mediafile.original_date, datetime.date(1999, 12, 30))
 
+    def test_r128_gain_set_to_none(self):
+        mediafile = self._mediafile_fixture("full")
+        mediafile.r128_track_gain = None
+        mediafile.r128_album_gain = None
+        self.assertEqual(mediafile.r128_track_gain, 0)
+        self.assertEqual(mediafile.r128_album_gain, 0)
+
     def test_r128_gain_stored_as_q8_number(self):
         def round_trip(x):
             q_num = round(x * pow(2, 8))

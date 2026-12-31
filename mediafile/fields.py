@@ -293,9 +293,9 @@ class QNumberField(MediaField):
         return q_num / pow(2, self.__fraction_bits)
 
     def __set__(self, mediafile, value):
-        q_num = round(value * pow(2, self.__fraction_bits))
-        q_num = int(q_num)  # needed for py2.7
-        super().__set__(mediafile, q_num)
+        if value is not None:
+            value = int(round(value * pow(2, self.__fraction_bits)))
+        super().__set__(mediafile, value)
 
 
 class ImageListField(ListMediaField):
